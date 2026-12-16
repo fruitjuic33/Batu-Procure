@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  /* Sampled from the BatuProcure mark: warm paper, deep ink, muted ember. */
+  --background: #fbfaf7;
+  --foreground: #242e2e;
+  --surface: #f1eee7;
+  --surface-light: #f7f4ed;
+  --muted: #69736f;
+  --accent: #dd7830;
+  --accent-soft: #f6e4ce;
+  --ink-soft: #2b3433;
+
+  --token-bb767153: #242e2e; /* primary text */
+  --token-280bd9a0: #fbfaf7; /* page background */
+  --token-d4946b1c: #f7f4ed; /* light warm gray */
+  --token-15d9932d: #f1eee7; /* card surface */
+  --token-475fa16f: #69736f; /* mid gray */
+  --token-accent: #dd7830; /* brand ember */
+}
+
+@theme inline {
+  --color-background: var(--token-280bd9a0);
+  --color-foreground: var(--token-bb767153);
+  --color-surface: var(--token-15d9932d);
+  --color-surface-light: var(--token-d4946b1c);
+  --color-muted: var(--token-475fa16f);
+  --color-dark: #242e2e;
+  --color-accent: var(--token-accent);
+  --font-anton: var(--font-anton);
+  --font-bebas: var(--font-bebas);
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-mono);
+}
+
+body {
+  background: var(--token-280bd9a0);
+  color: var(--token-bb767153);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 15px;
+  line-height: 165%;
+  letter-spacing: 0.02em;
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: #f2cfab;
+  color: #242e2e;
+}
+
+/* ---------- Polish ---------- */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: #69736f transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--token-280bd9a0);
+}
+::-webkit-scrollbar-thumb {
+  background: #9aa39e;
+  border: 3px solid var(--token-280bd9a0);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #69736f;
+}
+
+/* Visible keyboard focus everywhere (form fields keep their border style). */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--token-accent);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Display faces ---------- */
+.font-anton {
+  font-family: var(--font-anton), "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 90%;
+}
+
+.font-bebas {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 100%;
+}
+
+/* ---------- Letter-roll hover ---------- */
+.letter-roll {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+}
+
+.letter-roll .roll-inner {
+  position: relative;
+  height: 100%;
+  clip-path: inset(0px -8px 0px -8px);
+  display: block;
+}
+
+.letter-roll .roll-char {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-roll .roll-copy {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group\/roll:hover .roll-inner .roll-char {
+  transform: translateY(-100%);
+}
+
+.group\/roll:hover .roll-inner .roll-copy {
+  transform: translateY(-100%);
+}
+
+.heading-hero {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 15px;
+  line-height: 165%;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.text-mono-xs {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 160%;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* One-shot horizontal-slice glitch for hero headings on launch. */
+@keyframes load-glitch-slice {
+  0%   { clip-path: inset(0 0 0 0); }
+  8%   { clip-path: inset(12% 0 80% 0); }
+  16%  { clip-path: inset(58% 0 30% 0); }
+  24%  { clip-path: inset(2% 0 88% 0); }
+  32%  { clip-path: inset(76% 0 14% 0); }
+  40%  { clip-path: inset(22% 0 68% 0); }
+  50%  { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.glitch-once {
+  animation: load-glitch-slice 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+/* One-shot route-flash overlay: remounts per pathname via a React key. */
+.page-transition {
+  background: var(--token-280bd9a0);
+  animation: page-flash-fade 0.5s ease-out 0.1s forwards;
+  will-change: opacity;
+}
+@keyframes page-flash-fade {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Boxed media surfaces: square corners, hairline frame ---------- */
+.media-round,
+.media-soft {
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+  overflow: hidden;
+}
+
+/* ---------- Motion polish ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-lift {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+  }
+  .media-zoom img {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .media-zoom:hover img {
+    transform: scale(1.06);
+  }
+}
